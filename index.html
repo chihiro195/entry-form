@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>参加申し込みボタン</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #fff8fb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+    }
+
+    /* ===== カード ===== */
+    .register-card {
+      background-color: #ffffff;
+      border-radius: 16px;
+      border: 2px solid #ffe0ec;
+      box-shadow: 0 6px 24px rgba(255, 100, 150, 0.13);
+      width: 294px;
+      height: 157px;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      padding: 0 20px;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    /* 背景デコ丸（右上） */
+    .register-card::before {
+      content: '';
+      position: absolute;
+      top: -24px;
+      right: -24px;
+      width: 70px;
+      height: 70px;
+      background-color: #fff0f5;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    /* 背景デコ丸（左下） */
+    .register-card::after {
+      content: '';
+      position: absolute;
+      bottom: -24px;
+      left: -24px;
+      width: 70px;
+      height: 70px;
+      background-color: #fffbea;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    /* ===== 左カラム ===== */
+    .card-left {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      z-index: 1;
+    }
+
+    /* 受付中ドット */
+    .pulse-dot {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      background-color: #ffc107;
+      border-radius: 50%;
+      flex-shrink: 0;
+      animation: pulseAnim 1.8s infinite;
+    }
+
+    @keyframes pulseAnim {
+      0%   { opacity: 1; transform: scale(1);   box-shadow: 0 0 0 0   rgba(255, 193, 7, 0.5); }
+      70%  { opacity: 0.8; transform: scale(1.2); box-shadow: 0 0 0 6px rgba(255, 193, 7, 0);   }
+      100% { opacity: 1; transform: scale(1);   box-shadow: 0 0 0 0   rgba(255, 193, 7, 0);   }
+    }
+
+    .dot-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: #b8860b;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+
+    /* アイコン円 */
+    .icon-circle {
+      width: 54px;
+      height: 54px;
+      background-color: #ff6b9d;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(255, 107, 157, 0.45);
+      flex-shrink: 0;
+      position: relative;
+      animation: bounce 2.4s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0);   }
+      50%       { transform: translateY(-4px); }
+    }
+
+    .icon-circle svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    /* バッジ */
+    .icon-badge {
+      position: absolute;
+      bottom: 1px;
+      right: 1px;
+      width: 17px;
+      height: 17px;
+      background-color: #ffd740;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #ffffff;
+    }
+
+    .icon-badge svg {
+      width: 8px;
+      height: 8px;
+    }
+
+    /* ===== 仕切り線 ===== */
+    .divider {
+      width: 1.5px;
+      height: 44px;
+      background-color: #ffe0ec;
+      flex-shrink: 0;
+      z-index: 1;
+    }
+
+    /* ===== 右カラム ===== */
+    .card-right {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+      flex: 1;
+      z-index: 1;
+      min-width: 0;
+    }
+
+    .card-sub {
+      font-size: 9px;
+      font-weight: 700;
+      color: #ff6b9d;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .card-sub .star {
+      color: #ffc107;
+      display: inline-block;
+      animation: spin 5s linear infinite;
+    }
+
+    @keyframes spin {
+      0%   { transform: rotate(0deg)   scale(1);   }
+      50%  { transform: rotate(180deg) scale(1.3); }
+      100% { transform: rotate(360deg) scale(1);   }
+    }
+
+    .card-main {
+      font-size: 14px;
+      font-weight: 800;
+      color: #2d2d2d;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      line-height: 1.3;
+    }
+
+    .card-main span {
+      color: #ff6b9d;
+    }
+
+    /* ===== ボタン ===== */
+    .register-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: #ff6b9d;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 7px 14px;
+      border-radius: 50px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      border: none;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+      align-self: flex-start;
+      white-space: nowrap;
+      transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+      box-shadow: 0 3px 10px rgba(255, 107, 157, 0.5),
+                  0 0 0 2px rgba(255, 215, 64, 0.35);
+    }
+
+    /* シマー */
+    .register-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.28);
+      transform: skewX(-20deg);
+      transition: left 0.5s ease;
+    }
+
+    .register-btn:hover::before {
+      left: 160%;
+    }
+
+    .register-btn:hover {
+      background-color: #ff4d8d;
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 6px 16px rgba(255, 107, 157, 0.6),
+                  0 0 0 3px rgba(255, 215, 64, 0.45);
+    }
+
+    .register-btn:active {
+      transform: translateY(0) scale(1);
+    }
+
+    .btn-arrow {
+      width: 16px;
+      height: 16px;
+      background-color: rgba(255, 255, 255, 0.28);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.3s ease;
+    }
+
+    .register-btn:hover .btn-arrow {
+      transform: translateX(3px);
+    }
+
+    .btn-arrow svg {
+      width: 8px;
+      height: 8px;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="register-card">
+
+    <!-- 左カラム：受付中＋アイコン -->
+    <div class="card-left">
+      <div class="pulse-dot">
+        <span class="dot"></span>
+        <span class="dot-label">受付中</span>
+      </div>
+      <div class="icon-circle">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="8" r="4" fill="white"></circle>
+          <path d="M4 20C4 16.686 7.582 14 12 14C16.418 14 20 16.686 20 20" stroke="white" stroke-width="2" stroke-linecap="round"></path>
+        </svg>
+        <div class="icon-badge">
+          <svg viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 2V8M2 5H8" stroke="#ff6b9d" stroke-width="1.8" stroke-linecap="round"></path>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- 仕切り線 -->
+    <div class="divider"></div>
+
+    <!-- 右カラム：テキスト＋ボタン -->
+    <div class="card-right">
+      <div class="card-sub">
+        JOIN US ! <span class="star">✦</span>
+      </div>
+      <div class="card-main">参加申し込みは<span>こちら</span></div>
+      <a href="https://forms.cloud.microsoft/r/V3Sw7zsTdi" target="_blank" rel="noopener noreferrer" class="register-btn">
+        申し込みフォームへ
+        <span class="btn-arrow">
+          <svg viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M1 5H9M9 5L6 2M9 5L6 8" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </span>
+      </a>
+    </div>
+
+  </div>
+
+
+</body></html>
